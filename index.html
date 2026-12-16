@@ -4,35 +4,72 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>La via dei colori</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800;900&family=Outfit:wght@500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
   <header class="site-header">
-    <h1 class="site-title">La via dei colori</h1>
-    <nav class="site-nav">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="pigments.html">I pigmenti</a>
-      <a href="viaggia.html">Viaggia</a>
+    <nav class="menu-box" aria-label="Menu principale">
+      <ul class="menu">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="pigments.html">I pigmenti</a></li>
+        <li><a href="viaggia.html">Viaggia</a></li>
+      </ul>
     </nav>
+
+    <h1 class="site-title">La via dei colori</h1>
   </header>
 
-  <main>
+  <main class="container">
+
     <section class="intro">
       <h2>Benvenuti</h2>
       <p>
-        Per secoli i pigmenti hanno viaggiato più delle persone che li usavano.
-        Il blu oltremare partiva dalle montagne dell'Afghanistan per arrivare
-        nelle botteghe di Venezia, il cinabro attraversava il Mediterraneo
-        e la cocciniglia raggiungeva l'Europa dalle Americhe. Questo sito
-        racconta alcuni di questi colori, da dove venivano e quali strade
-        percorrevano prima di finire su tele, tessuti e manoscritti.
-      </p>
-      <p>
-        Dal menu puoi scoprire gli otto pigmenti selezionati nella pagina
-        <strong>I pigmenti</strong>, oppure cercarli per provenienza, fonte
-        naturale e uso storico nella sezione <strong>Viaggia</strong>.
+        Questo sito racconta come i pigmenti storici hanno viaggiato attraverso continenti e secoli,
+        dalle miniere dell'Afghanistan alle botteghe di Venezia, fino alle tele dei grandi maestri europei.
       </p>
     </section>
+
+    <section>
+      <h2>Come navigare</h2>
+      <ul class="guide">
+        <li><strong>Home</strong>: introduzione, storia e mappa delle rotte.</li>
+        <li><strong>I pigmenti</strong>: la galleria degli otto pigmenti, con i dettagli di ciascuno.</li>
+        <li><strong>Viaggia</strong>: la ricerca per origine, fonte naturale e uso storico.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Breve storia dei pigmenti</h2>
+      <p>
+        Fino all'Ottocento la maggior parte dei colori si ricavava da minerali, piante e insetti.
+        Ogni pigmento aveva un prezzo, una provenienza e una storia, e il suo valore dipendeva
+        spesso dalla distanza che doveva percorrere prima di arrivare al pittore.
+      </p>
+    </section>
+
+    <section>
+      <h2>Mappa delle rotte</h2>
+      <p>Le rotte che collegano l'origine dei pigmenti ai luoghi del loro uso.</p>
+
+      <div id="map-status" class="status" role="status"></div>
+      <div id="map" class="map"></div>
+    </section>
+
+    <section class="cta">
+      <a class="button" href="pigments.html">Scopri i pigmenti</a>
+    </section>
+
   </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
