@@ -8,68 +8,88 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800;900&family=Outfit:wght@500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <header class="site-header">
-    <nav class="menu-box" aria-label="Menu principale">
-      <ul class="menu">
-        <li><a href="index.html" aria-current="page">Home</a></li>
+    <nav class="nav-box">
+      <ul>
+        <li><a href="index.html">Home</a></li>
         <li><a href="pigments.html">I pigmenti</a></li>
         <li><a href="viaggia.html">Viaggia</a></li>
       </ul>
     </nav>
-
     <h1 class="site-title">La via dei colori</h1>
   </header>
 
-  <main class="container">
-
-    <section class="intro">
+  <main>
+    <section class="section intro">
       <h2>Benvenuti</h2>
       <p>
-        Questo sito racconta come i pigmenti storici hanno viaggiato attraverso continenti e secoli,
-        dalle miniere dell'Afghanistan alle botteghe di Venezia, fino alle tele dei grandi maestri europei.
+        Questo sito racconta come i pigmenti hanno viaggiato attraverso continenti e secoli, dalle miniere
+        dell'Afghanistan alle botteghe di Venezia, dalle Americhe alle corti europee. Ogni colore porta con sé
+        una storia di scambi, scoperte e tecniche artistiche.
       </p>
     </section>
 
-    <section>
+    <section class="section">
       <h2>Come navigare</h2>
-      <ul class="guide">
-        <li><strong>Home</strong>: introduzione, storia e mappa delle rotte.</li>
-        <li><strong>I pigmenti</strong>: la galleria degli otto pigmenti, con i dettagli di ciascuno.</li>
-        <li><strong>Viaggia</strong>: la ricerca per origine, fonte naturale e uso storico.</li>
+      <ul>
+        <li><strong>Home</strong>: questa pagina introduce il tema e mostra le principali rotte dei colori sulla mappa.</li>
+        <li><strong>I pigmenti</strong>: otto pigmenti storici con colore, origine e uso. Clicca su una scheda per vederne i dettagli.</li>
+        <li><strong>Viaggia</strong>: cerca i colori per origine, fonte naturale o uso storico e artistico.</li>
       </ul>
     </section>
 
-    <section>
+    <section class="section">
       <h2>Breve storia dei pigmenti</h2>
       <p>
-        Fino all'Ottocento la maggior parte dei colori si ricavava da minerali, piante e insetti.
-        Ogni pigmento aveva un prezzo, una provenienza e una storia, e il suo valore dipendeva
-        spesso dalla distanza che doveva percorrere prima di arrivare al pittore.
+        Fino all'Ottocento la maggior parte dei colori si ricavava da minerali, piante e animali. Il lapislazzuli,
+        ad esempio, veniva estratto dalla roccia in Badakhshan, nell'attuale Afghanistan, e trasformato nel blu
+        oltremare, più prezioso dell'oro. Il porpora di Tiro richiedeva migliaia di molluschi per pochi grammi di
+        tintura, mentre la cocciniglia, portata dalle Americhe, cambiò per sempre il mercato dei rossi in Europa.
       </p>
     </section>
 
-    <section>
-      <h2>Mappa delle rotte</h2>
-      <p>Le rotte che collegano l'origine dei pigmenti ai luoghi del loro uso.</p>
-
-      <div id="map-status" class="status" role="status"></div>
+    <section class="section">
+      <h2>Le rotte dei colori</h2>
+      <p>La mappa mostra alcune delle principali direttrici di viaggio dei pigmenti.</p>
       <div id="map" class="map"></div>
     </section>
 
-    <section class="cta">
-      <a class="button" href="pigments.html">Scopri i pigmenti</a>
-    </section>
-
+    <div class="cta">
+      <a href="pigments.html" class="btn">Scopri i pigmenti</a>
+    </div>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/home.js"></script>
+  <script>
+    const map = L.map('map').setView([30, 40], 3);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const routes = [
+      { name: 'Blu oltremare', color: '#1F3A93', points: [[37.1, 70.5], [45.44, 12.33]] },
+      { name: 'Cinabro', color: '#E34234', points: [[38.77, -4.84], [45.44, 12.33]] },
+      { name: 'Rosso di robbia', color: '#9E2A2B', points: [[33.3, 44.4], [43.95, 4.8]] },
+      { name: 'Rosso cocciniglia', color: '#960018', points: [[19.4, -99.1], [40.4, -3.7]] },
+      { name: 'Indaco', color: '#4B0082', points: [[20.6, 78.9], [48.85, 2.35]] },
+      { name: 'Porpora di Tiro', color: '#66023C', points: [[33.27, 35.2], [41.9, 12.5]] },
+      { name: 'Terra di Siena', color: '#882D17', points: [[43.32, 11.33], [51.5, -0.12]] }
+    ];
+
+    routes.forEach(route => {
+      L.polyline(route.points, { color: route.color, weight: 4 })
+        .bindPopup(route.name)
+        .addTo(map);
+      L.circleMarker(route.points[0], { color: route.color, radius: 6 }).addTo(map);
+    });
+  </script>
+
 </body>
 </html>
