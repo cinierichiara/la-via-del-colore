@@ -31,43 +31,58 @@ img, iframe {
   height: auto;
 }
 
-/* Header */
+/* Header e navigazione */
 .site-header {
-  padding: 16px 12px 12px;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 100vh;
+  padding: 16px 20px 0;
 }
 
-.main-nav ul {
-  display: inline-flex;
+.main-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   flex-wrap: wrap;
-  justify-content: center;
-  list-style: none;
-  margin: 0 auto;
-  padding: 8px 14px;
+  padding: 12px 20px;
+  background-color: var(--bianco);
+  border-bottom: 0px solid #EEEEEE;
+}
+
+.nav-item {
+  display: inline-block;
   border: 1px solid #000000;
-  gap: 4px 18px;
-}
-
-.main-nav a {
+  border-radius: 8px;
+  color: #000000;
   text-decoration: none;
-  color: #222222;
-  font-size: 0.95rem;
-  padding: 2px 4px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.2;
+  padding: 8px 14px;
 }
 
-.main-nav a:hover,
-.main-nav a.active {
-  color: var(--vermiglio);
-  text-decoration: underline;
+.nav-item:hover,
+.nav-item:focus-visible {
+  border-color: #882D17;
+  color: #882D17;
 }
 
+/* Titolo */
 .site-title {
+  text-align: center;
   font-family: 'Poppins', Arial, sans-serif;
   font-weight: 900;
-  font-size: 2.6rem;
-  color: var(--blu-oltremare);
-  margin: 18px 0 8px;
-  line-height: 1.15;
+  font-size: 56px;
+  color: #000000;
+  margin: auto 0;
+  line-height: 1.2;
 }
 
 /* Titoli */
@@ -87,6 +102,17 @@ h3 {
   margin-top: 0;
 }
 
+/* Immagine home */
+.home-image {
+  display: block;
+  width: 100vw;
+  max-width: none;
+  height: auto;
+  margin: 32px calc(50% - 50vw);
+  will-change: opacity, transform;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%);
+}
 /* Sezioni */
 main {
   max-width: 1100px;
@@ -149,26 +175,14 @@ section {
 }
 
 /* Tablet: 768px */
-@media (min-width: 768px) {
+@media (max-width: 768px) {
   .site-title {
-    font-size: 3.2rem;
-  }
-
-  .guide-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .map {
-    height: 480px;
+    font-size: 40px;
   }
 }
 
 /* Desktop: 1280px */
 @media (min-width: 1280px) {
-  .site-title {
-    font-size: 3.8rem;
-  }
-
   main {
     padding: 0 40px;
   }
@@ -177,20 +191,19 @@ section {
 /* Mobile piccolo: 375px */
 @media (max-width: 400px) {
   .site-title {
-    font-size: 2rem;
+    font-size: 32px;
   }
 
   h2 {
     font-size: 1.4rem;
   }
 
-  .main-nav ul {
-    gap: 4px 12px;
+  .nav-item {
     padding: 6px 10px;
+    font-size: 14px;
   }
 
   .map {
     height: 320px;
   }
 }
-

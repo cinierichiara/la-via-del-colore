@@ -3,31 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>La via dei colori</title>
+  <title>la via dei colori</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800;900&family=Outfit:wght@500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 
   <header class="site-header">
-    <nav class="nav-box">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="pigments.html">I pigmenti</a></li>
-        <li><a href="viaggia.html">Viaggia</a></li>
-      </ul>
+    <nav class="main-nav">
+      <a class="nav-item" href="index.html">home</a>
+      <a class="nav-item" href="pigments.html">pigmenti</a>
+      <a class="nav-item" href="viaggia.html">viaggia</a>
     </nav>
-    <h1 class="site-title">La via dei colori</h1>
+    <h1 class="site-title">la via dei colori</h1>
   </header>
 
   <main>
+    <img class="home-image reveal" src="assets/Gemini_Generated_Image_def54063b1af8c8a.jpeg" alt="Immagine introduttiva del sito la via dei colori">
+
     <section class="section intro">
-      <h2>Benvenuti</h2>
       <p>
         Questo sito racconta come i pigmenti hanno viaggiato attraverso continenti e secoli, dalle miniere
         dell'Afghanistan alle botteghe di Venezia, dalle Americhe alle corti europee. Ogni colore porta con sé
@@ -36,16 +34,6 @@
     </section>
 
     <section class="section">
-      <h2>Come navigare</h2>
-      <ul>
-        <li><strong>Home</strong>: questa pagina introduce il tema e mostra le principali rotte dei colori sulla mappa.</li>
-        <li><strong>I pigmenti</strong>: otto pigmenti storici con colore, origine e uso. Clicca su una scheda per vederne i dettagli.</li>
-        <li><strong>Viaggia</strong>: cerca i colori per origine, fonte naturale o uso storico e artistico.</li>
-      </ul>
-    </section>
-
-    <section class="section">
-      <h2>Breve storia dei pigmenti</h2>
       <p>
         Fino all'Ottocento la maggior parte dei colori si ricavava da minerali, piante e animali. Il lapislazzuli,
         ad esempio, veniva estratto dalla roccia in Badakhshan, nell'attuale Afghanistan, e trasformato nel blu
@@ -89,6 +77,29 @@
         .addTo(map);
       L.circleMarker(route.points[0], { color: route.color, radius: 6 }).addTo(map);
     });
+  </script>
+
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      revealEls.forEach(el => {
+        el.classList.add('reveal-ready');
+        observer.observe(el);
+      });
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
   </script>
 
 </body>
